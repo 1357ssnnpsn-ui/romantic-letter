@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تقدیم به بهترین دختر دنیا ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-family: Tahoma, Arial, sans-serif;
+      color: #fff;
+      background: radial-gradient(circle at top, #5b183e, #210d28 65%, #120817);
+    }
+    .glow {
+      position: fixed; width: 340px; height: 340px; border-radius: 50%;
+      background: #ff4f91; filter: blur(130px); opacity: .22; top: 10%; left: 10%;
+      pointer-events: none;
+    }
+    .card {
+      width: min(92vw, 520px);
+      padding: 34px 24px 30px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 28px;
+      background: rgba(255,255,255,.08);
+      box-shadow: 0 20px 70px rgba(0,0,0,.35);
+      backdrop-filter: blur(12px);
+      z-index: 1;
+    }
+    .heart { font-size: 42px; animation: beat 1.4s infinite; display: inline-block; }
+    h1 { font-size: clamp(23px, 5vw, 32px); margin: 12px 0; }
+    .intro { color: #f7cddd; line-height: 2; margin: 0 auto 25px; }
+    button {
+      border: 0; border-radius: 999px; padding: 14px 27px;
+      color: #5a183b; background: #ffd5e5; font-size: 16px;
+      font-weight: bold; cursor: pointer; transition: .25s;
+      box-shadow: 0 8px 25px rgba(255,105,160,.25);
+    }
+    button:hover { transform: translateY(-3px); background: #fff0f5; }
+    .letter-wrap { display: none; margin-top: 26px; animation: appear .7s ease both; }
+    .letter {
+      padding: 25px 22px; color: #63334a; background: #fff5f7;
+      border-radius: 18px; line-height: 2.15; text-align: right;
+      box-shadow: inset 0 0 0 1px #f4d6e1;
+    }
+    .letter h2 { text-align: center; color: #c13e72; margin: 0 0 12px; font-size: 22px; }
+    .signature { text-align: left; color: #c13e72; margin-top: 14px; font-weight: bold; }
+    .show { display: block; }
+    .floating {
+      position: fixed; bottom: -40px; color: #ff8bb7; opacity: .65;
+      animation: floatUp linear infinite; pointer-events: none;
+    }
+    @keyframes beat { 0%,100% {transform:scale(1)} 50% {transform:scale(1.18)} }
+    @keyframes appear { from {opacity:0; transform:translateY(15px)} to {opacity:1; transform:translateY(0)} }
+    @keyframes floatUp { to { transform: translateY(-115vh) rotate(25deg); opacity: 0; } }
+    @media (max-width: 420px) { .card { padding: 28px 17px; } .letter { padding: 20px 16px; } }
+  </style>
+</head>
+<body>
+  <div class="glow"></div>
+  <main class="card">
+    <div class="heart">💗</div>
+    <h1>یه نامه برای تو...</h1>
+    <p class="intro">بعضی آدم‌ها با بودنشون دنیا رو قشنگ‌تر می‌کنن.<br>این نامه کوچیک برای یکی از همون آدم‌هاست.</p>
+    <button id="openBtn" type="button">باز کردن نامه 💌</button>
+    <section class="letter-wrap" id="letter" aria-live="polite">
+      <div class="letter">
+        <h2>تقدیم به بهترین دختر دنیا ❤️</h2>
+        تو مثل یه اتفاق قشنگی؛ از اون اتفاق‌هایی که بی‌خبر میان و حالِ دنیا رو بهتر می‌کنن.
+        <br>
+        امیدوارم همیشه دلت آروم، لبت خندون و روزهات پر از اتفاق‌های خوب باشه.
+        یادت نره که تو لایق تمام قشنگی‌های این دنیایی.
+        <br>
+        این نامه فقط یه یادگاری کوچیکه برای اینکه بدونی بودنت ارزشمنده. 🌷
+        <div class="signature">با کلی آرزوی قشنگ برای تو 💕</div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const button = document.getElementById('openBtn');
+    const letter = document.getElementById('letter');
+    button.addEventListener('click', () => {
+      letter.classList.add('show');
+      button.textContent = 'نامه باز شد ❤️';
+      button.disabled = true;
+      button.style.opacity = '.75';
+    });
+    for (let i = 0; i < 18; i++) {
+      const heart = document.createElement('span');
+      heart.className = 'floating';
+      heart.textContent = ['♥','♡','✦'][i % 3];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 20) + 'px';
+      heart.style.animationDuration = (8 + Math.random() * 10) + 's';
+      heart.style.animationDelay = (Math.random() * 10) + 's';
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
